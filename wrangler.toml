@@ -1,0 +1,35 @@
+# This targets the existing Worker shown in your Cloudflare screenshot.
+name = "noisy-breeze-7dc0"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+# Replace these two values with the name and ID of YOUR D1 database.
+database_name = "worker"
+database_id = "629b87e0-51ec-4276-9896-dfae1f183dd7"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "auroraclient-member-media"
+
+[[r2_buckets]]
+binding = "LAUNCHER_DLL"
+bucket_name = "aurora-private-dll"
+
+[vars]
+DIRECT_PAYMENTS_ENABLED = "true"
+# Required Worker secrets: KEYAUTH_LICENSE_ENCRYPTION_KEY (64 hex characters
+# from 32 random bytes; keep stable) and KEYAUTH_SELLER_KEY from KeyAuth.
+# Set them with `wrangler secret put ...`; never commit either in this file.
+# Losing/rotating the encryption secret requires affected users to re-link.
+# If KeyAuth hash checking is enabled, separately configure KEYAUTH_APP_HASH
+# as a Worker variable with the current release's 32-character MD5.
+
+[triggers]
+crons = ["*/5 * * * *"]
