@@ -1,0 +1,3 @@
+Windows Python 3.11.9, Nuitka 4.4.1, PySide6 6.8.3. Install requirements plus Nuitka.
+python -m nuitka --mode=onefile --onefile-no-compression --enable-plugin=pyside6 --include-qt-plugins=imageformats --include-module=_cffi_backend --include-module=win32security --windows-console-mode=disable --windows-icon-from-ico=aurora.ico --mingw64 --lto=no --jobs=1 --output-filename=AuroraClient-Online.exe main.py
+The Wine build additionally used --assume-yes-for-downloads --experimental=force-dependencies-pefile and a local compiler adjustment disabling stable include path symlinks due to Wine behavior. These are not necessarily needed on native Windows. Windows runtime DLLs may be needed on target machines.
