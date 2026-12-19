@@ -1,0 +1,11 @@
+PySide6==6.8.3
+psutil>=5.9,<8
+pyinstaller>=6,<7
+# Install dependencies listed by the official KeyAuth Python SDK as well.
+requests
+colorama
+pycryptodome
+qrcode
+pillow
+pywin32
+discord-interactions
